@@ -7,14 +7,15 @@ models:
     columns:
       - name: wp_instructor_key
         data_type: text
+        description: '{{ doc("wp_instructor_key") }}'
         constraints:
           - type: primary_key
       - name: wp_instructor_id
         data_type: bigint
-        description: wp_users.ID of the instructor.
+        description: '{{ doc("wp_instructor_id") }}'
         constraints:
           - type: not_null
           - type: unique
       - name: wp_instructor_name
         data_type: text
-        description: The instructor's display name as published on the course pages.
+        description: '{{ doc("wp_instructor_name") }}'

@@ -6,43 +6,54 @@ models:
     columns:
       - name: wp_course_key
         data_type: text
+        description: '{{ doc("wp_course_key") }}'
         constraints:
           - type: primary_key
       - name: wp_course_id
         data_type: bigint
+        description: '{{ doc("wp_course_id") }}'
         constraints:
           - type: not_null
           - type: unique
       - name: wp_course_title
         data_type: text
+        description: '{{ doc("wp_course_title") }}'
       - name: wp_course_summary
         data_type: text
+        description: '{{ doc("wp_course_summary") }}'
       - name: wp_course_type
         data_type: text
-        description: "'Course' or 'Course Bundle'."
+        description: '{{ doc("wp_course_type") }}'
       - name: wp_course_status
         data_type: text
+        description: '{{ doc("wp_course_status") }}'
       - name: wp_course_slug
         data_type: text
+        description: '{{ doc("wp_course_slug") }}'
       - name: wp_course_price_type
         data_type: text
+        description: '{{ doc("wp_course_price_type") }}'
       - name: wp_course_level
         data_type: text
-        description: "'Unknown' for bundles, which have no level."
+        description: '{{ doc("wp_course_level") }}'
       - name: wp_course_public_indicator
         data_type: text
+        description: '{{ doc("wp_course_public_indicator") }}'
       - name: regular_unit_price
         data_type: numeric
+        description: '{{ doc("regular_unit_price") }}'
       - name: sale_unit_price
         data_type: numeric
-        description: Null when not on sale.
+        description: '{{ doc("sale_unit_price") }}'
       - name: published_at
         data_type: timestamp
+        description: '{{ doc("published_at") }}'
       - name: updated_at
         data_type: timestamp
+        description: '{{ doc("updated_at") }}'
       - name: wp_instructor_key
         data_type: text
-        description: Key of the course author in dim_wp_instructor.
+        description: '{{ doc("wp_instructor_key") }}'
         data_tests:
           - relationships:   # author missing from public_instructor_ids in stg_wordpress__wp_instructor
               arguments:
@@ -53,4 +64,4 @@ models:
                 where: "wp_course_status = 'Published'"
       - name: wp_instructor_id
         data_type: bigint
-        description: wp_users.ID of the course author. -1 when none.
+        description: '{{ doc("wp_instructor_id") }}'

@@ -6,28 +6,36 @@ models:
     columns:
       - name: wp_coupon_key
         data_type: text
+        description: '{{ doc("wp_coupon_key") }}'
         constraints:
           - type: primary_key
       - name: wp_coupon_id
         data_type: bigint
+        description: '{{ doc("wp_coupon_id") }}'
         constraints:
           - type: not_null
           - type: unique
       - name: wp_coupon_title
         data_type: text
+        description: '{{ doc("wp_coupon_title") }}'
       - name: wp_coupon_status
         data_type: text
+        description: '{{ doc("wp_coupon_status") }}'
       - name: wp_coupon_type
         data_type: text
-        description: "'Code' when the buyer enters it, 'Automatic' when applied at checkout."
+        description: '{{ doc("wp_coupon_type") }}'
       - name: wp_coupon_discount_type
         data_type: text
+        description: '{{ doc("wp_coupon_discount_type") }}'
       - name: wp_coupon_discount_value
         data_type: numeric
-        description: VND for a flat discount, percent for a percentage discount.
+        description: '{{ doc("wp_coupon_discount_value") }}'
       - name: wp_coupon_applies_to
         data_type: text
+        description: '{{ doc("wp_coupon_applies_to") }}'
       - name: starts_at
         data_type: timestamp
+        description: '{{ doc("starts_at") }}'
       - name: expires_at
         data_type: timestamp
+        description: '{{ doc("expires_at") }}'
