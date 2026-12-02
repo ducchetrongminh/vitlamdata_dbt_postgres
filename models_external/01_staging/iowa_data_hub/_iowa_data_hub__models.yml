@@ -3,39 +3,40 @@ models:
     description: >
       The product catalog, one row per item per category, as loaded (liquor_products #1).
       Only the catalog's latest snapshot: items sold in the past but delisted are not here.
+      Column notes: category_name is mixed case and includes the tag categories 'Temporary &
+      Specialty Packages' and 'Iowa Spirits Manufacturers'. product_name has spaces squeezed.
+      Prices are the current list.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: ['product_code', 'category_name']
     columns:
       - name: product_code
-        description: item_no, the item's number. Digits, kept as text.
+        description: '{{ doc("product_code") }}'
         data_tests:
           - not_null
       - name: category_name
-        description: >
-          Catalog category name, mixed case. Includes the tag categories 'Temporary &
-          Specialty Packages' and 'Iowa Spirits Manufacturers'.
+        description: '{{ doc("category_name") }}'
         data_tests:
           - not_null
       - name: product_name
-        description: im_desc, spaces squeezed. Keeps the status codes it carries (DISCO, HA, USE CODE, ...).
+        description: '{{ doc("product_name") }}'
       - name: pack
-        description: Bottles per case.
+        description: '{{ doc("pack") }}'
       - name: inner_pack
-        description: As loaded; meaning unknown (README Q4).
+        description: '{{ doc("inner_pack") }}'
       - name: proof
-        description: Null where the catalog has 0.
+        description: '{{ doc("proof") }}'
       - name: age_years
-        description: Age in years (README Q3). Null when no age is stated.
+        description: '{{ doc("age_years") }}'
       - name: upc
-        description: Not a key, shared across unrelated items (#9). 'Unknown' for the all-zero placeholder.
+        description: '{{ doc("upc") }}'
       - name: listed_date
-        description: list_on. Can be after the snapshot date (#3).
+        description: '{{ doc("listed_date") }}'
       - name: state_bottle_cost_unit_price
-        description: What the state pays per bottle, current list. USD.
+        description: '{{ doc("state_bottle_cost_unit_price") }}'
       - name: state_bottle_retail_unit_price
-        description: What a store pays the state per bottle, current list. USD.
+        description: '{{ doc("state_bottle_retail_unit_price") }}'
 
   - name: stg_iowa_data_hub__liquor_order_line
     description: >
@@ -49,83 +50,55 @@ models:
       (unique + not_null on the staging key): each test scans every year's lines, ~38M,
       which is too heavy for the database VM. The store and vendor codes are tested in the
       dims' intermediate models.
+      Column notes: per-line values are as loaded and can change over time: store_name,
+      product_name, pack and vendor_name (cleaned in iowa_data_hub__int_vendor__latest_picked).
+      store_zip_code is fixed in iowa_data_hub__int_store__latest_picked. category_code and
+      category_name are the line's: the code is mapped by seed iowa_data_hub__legacy_category_map,
+      null on a few lines (liquor_sales_2026 #4); the name is upper case. order_line_key is not
+      unique here: a repeated line repeats its key, equal to its original in every column, until
+      iowa_data_hub__int_order_line__deduplicated drops the repeats.
     columns:
       - name: order_line_key
-        description: >
-          generate_bigint_surrogate_key over the whole raw row (README Q8): up to 2025-08-29
-          the row holds invoice_id, which ends in the line number; after, only the whole row
-          tells lines apart. Not unique here: a repeated line repeats its key, equal to its
-          original in every column, until iowa_data_hub__int_order_line__deduplicated drops
-          the repeats.
+        description: '{{ doc("order_line_key") }}'
       - name: invoice_no
-        description: >
-          The order: invoice_id without its 5-digit line number up to 2025-08-29, the whole
-          id after (README Q8), then the store and year, e.g. INV-450000/2667/2022.
-          Invoice numbers 450000-454720 were issued twice in 2022, to other stores, so the
-          number alone can name two orders.
+        description: '{{ doc("invoice_no") }}'
       - name: store_code
-        description: store_no. 4 digits, or 6 starting 010; kept as text (#8).
+        description: '{{ doc("store_code") }}'
       - name: vendor_code
-        description: >
-          vendor_number, as loaded: before 2016-08-29 vendors under 100 have no leading zero,
-          e.g. 10, later 010 (liquor_sales_2016 #1). 'UNKNOWN' on the few lines without one
-          (liquor_sales_2021 #1).
+        description: '{{ doc("vendor_code") }}'
       - name: product_code
-        description: item_no, the item's number. Digits, kept as text; joins liquor_products.item_no (README Q1).
+        description: '{{ doc("product_code") }}'
       - name: order_date
-        description: >
-          ordered_on, the day the state billed the order, in Iowa. Why we don't follow
-          docs/dw-naming-conventions.md#46-date-and-time-suffixes (no suffix means Vietnam
-          time): the source has a date only, with no time to convert, and every Iowa date is
-          local.
+        description: '{{ doc("order_date") }}'
       - name: order_year
-        description: >
-          The year of the source table the line comes from (liquor_sales_<year>). A
-          constant in each part of the union, so filtering on it reads only that year.
+        description: '{{ doc("order_year") }}'
       - name: store_name
-        description: The store's name on this line, as loaded. Changes over time (#5).
+        description: '{{ doc("store_name") }}'
       - name: store_zip_code
-        description: >
-          5 digits, as loaded. Fixed in iowa_data_hub__int_store__latest_picked: store
-          2687's typo 57222 (README Q12) and store 4307's 712-2 (liquor_sales_2016 #3).
+        description: '{{ doc("store_zip_code") }}'
       - name: county_fips_code
-        description: Iowa state code 19 + county code.
+        description: '{{ doc("county_fips_code") }}'
       - name: vendor_name
-        description: >
-          The vendor's name on this line, as loaded. Changes over time (liquor_sales_2025 #6);
-          cleaned in iowa_data_hub__int_vendor__latest_picked.
+        description: '{{ doc("vendor_name") }}'
       - name: product_name
-        description: im_desc on this line, as loaded. Changes over time (liquor_sales_2026 #6).
+        description: '{{ doc("product_name") }}'
       - name: pack
-        description: Bottles per case on this line. Changes over time for some items (#6).
+        description: '{{ doc("pack") }}'
       - name: bottle_volume_ml
-        description: >
-          As loaded. Flips between one bottle and the whole pack for some minis (README Q15);
-          0 on 2 lines of 2015 (liquor_sales_2015 #3).
+        description: '{{ doc("bottle_volume_ml") }}'
       - name: category_code
-        description: >
-          The item's category code on this line, 7 digits, as loaded. Codes retired in 2016,
-          2022 and 2024 are mapped by seed iowa_data_hub__legacy_category_map (README Q16,
-          Q17, Q21). Null on a few lines (liquor_sales_2026 #4).
+        description: '{{ doc("category_code") }}'
       - name: category_name
-        description: >
-          The code's name on this line, upper case, as loaded. A code's name can change
-          (liquor_sales_2025 #5).
+        description: '{{ doc("category_name") }}'
       - name: invoice_type
-        description: >
-          'Return' when the id starts with RINV- (README Q8), else 'Order'. Returns carry
-          negative quantities (liquor_sales_2026 #7).
+        description: '{{ doc("invoice_type") }}'
       - name: bottle_qty
-        description: sales_bottles. Negative on returns (liquor_sales_2026 #7).
+        description: '{{ doc("bottle_qty") }}'
       - name: order_amt
-        description: >
-          sales_dollars, what the store pays the state, in USD. Not always bottles × retail
-          (README Q11); whole dollars Nov 2025 - Jan 2026 (Q10).
+        description: '{{ doc("order_amt") }}'
       - name: state_bottle_cost_unit_price
-        description: state_bottle_cost. NULL before 2025-07-01 (liquor_sales_2025 #3).
+        description: '{{ doc("state_bottle_cost_unit_price") }}'
       - name: state_bottle_retail_unit_price
-        description: state_bottle_retail, the list price. NULL before 2025-07-01 (liquor_sales_2025 #3).
+        description: '{{ doc("state_bottle_retail_unit_price") }}'
       - name: state_cost_amt
-        description: >
-          bottle_qty × state_bottle_cost_unit_price, what the bottles cost the state. NULL
-          before 2025-07-01, with the cost (liquor_sales_2025 #3).
+        description: '{{ doc("state_cost_amt") }}'

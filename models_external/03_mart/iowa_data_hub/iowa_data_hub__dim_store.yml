@@ -5,36 +5,38 @@ models:
       line, 2012-2026, plus the unknown store ('UNKNOWN'). Type 1: the name and location on
       the store's latest line (design: docs/design-external/iowa_data_hub/liquor_order.md).
       The street address is left out: the design keeps city, zip and county.
+      Column notes: store_name and the location are the latest line's.
+      store_key: why we don't follow docs/dimensional-modeling-standards.md#11-dimension-surrogate-keys
+      (dbt_utils.generate_surrogate_key, md5 text): macro generate_bigint_surrogate_key gives a
+      bigint, 8 bytes, not 33, which saves storage on every fact line and joins faster. The
+      dimension is small, so 64 bits leave collisions very unlikely. Same for the product and
+      vendor keys.
     config:
       alias: dim_store
     columns:
       - name: store_key
         data_type: bigint
-        description: >
-          Why we don't follow docs/dimensional-modeling-standards.md#11-dimension-surrogate-keys
-          (dbt_utils.generate_surrogate_key, md5 text): macro generate_bigint_surrogate_key
-          gives a bigint, 8 bytes, not 33, which saves storage on every fact line and joins
-          faster. The dimension is small, so 64 bits leave collisions very unlikely.
+        description: '{{ doc("store_key") }}'
         constraints:
           - type: primary_key
       - name: store_code
         data_type: text
-        description: store_no. 4 digits, or 6 starting 010; kept as text.
+        description: '{{ doc("store_code") }}'
         constraints:
           - type: not_null
           - type: unique
       - name: store_name
         data_type: text
-        description: The latest name on the store's lines. Older names often lack the city suffix.
+        description: '{{ doc("store_name") }}'
       - name: store_city
         data_type: text
-        description: City on the latest line. 'Unknown' when the latest line has no location (assumed cut out of the source system), and for store 010206, which never has one.
+        description: '{{ doc("store_city") }}'
       - name: store_zip_code
         data_type: text
-        description: 5 digits, on the latest line.
+        description: '{{ doc("store_zip_code") }}'
       - name: county_fips_code
         data_type: text
-        description: Iowa state code 19 + county code, 19001-19197.
+        description: '{{ doc("county_fips_code") }}'
       - name: county_name
         data_type: text
-        description: Upper case, e.g. POLK.
+        description: '{{ doc("county_name") }}'

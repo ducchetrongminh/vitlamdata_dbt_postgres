@@ -17,19 +17,20 @@ models:
       first. One category per item: its latest line's code, mapped by
       iowa_data_hub__legacy_category_map; else its catalog category (Q2, Q16, Q17, Q19,
       Q21). Plus the unknown product ('UNKNOWN').
+      Column notes: category_code is the resolved current code; category_name is the latest name
+      of category_code on the lines, else the catalog name in upper case.
     columns:
       - name: product_code
+        description: '{{ doc("product_code") }}'
         data_tests:
           - unique
           - not_null
       - name: category_code
-        description: The resolved current code. 'Unknown' when neither the lines nor the catalog name give one.
+        description: '{{ doc("category_code") }}'
       - name: category_name
-        description: The latest name of category_code on the lines, else the catalog name in upper case.
+        description: '{{ doc("category_name") }}'
       - name: historic_category_name
-        description: >
-          The category name on the item's latest line (type 3, README Q21), e.g. an old
-          taxonomy name. For an item never sold, category_name.
+        description: '{{ doc("historic_category_name") }}'
 
   - name: iowa_data_hub__int_store__latest_picked
     description: >
@@ -39,13 +40,12 @@ models:
       next, until the last year, which every run then rereads.
     columns:
       - name: store_code
+        description: '{{ doc("store_code") }}'
         data_tests:
           - unique
           - not_null
       - name: last_order_year
-        description: >
-          The latest year the store ordered in. Its max is the latest year read: the next
-          run reads the year after it. Null on the unknown store.
+        description: '{{ doc("last_order_year") }}'
 
   - name: iowa_data_hub__int_vendor__latest_picked
     description: >
@@ -55,13 +55,12 @@ models:
       iowa_data_hub__int_store__latest_picked.
     columns:
       - name: vendor_code
+        description: '{{ doc("vendor_code") }}'
         data_tests:
           - unique
           - not_null
       - name: last_order_year
-        description: >
-          The latest year the vendor sold in. Its max is the latest year read: the next run
-          reads the year after it. Null on the unknown vendor.
+        description: '{{ doc("last_order_year") }}'
 
   - name: iowa_data_hub__int_vendor__current_named
     description: >
@@ -70,6 +69,7 @@ models:
       code's own name moves to historic_vendor_name. Plus the unknown vendor.
     columns:
       - name: vendor_code
+        description: '{{ doc("vendor_code") }}'
         data_tests:
           - unique
           - not_null
@@ -81,13 +81,12 @@ models:
       iowa_data_hub__int_store__latest_picked.
     columns:
       - name: category_code
+        description: '{{ doc("category_code") }}'
         data_tests:
           - unique
           - not_null
       - name: last_order_year
-        description: >
-          The latest year the code was used. Its max is the latest year read: the next run
-          reads the year after it.
+        description: '{{ doc("last_order_year") }}'
 
   - name: iowa_data_hub__int_product__latest_picked
     description: >
@@ -95,21 +94,19 @@ models:
       category is not TEMPORARY & SPECIALTY PACKAGES (README Q1, Q2, Q15). The category code
       is as on the line: iowa_data_hub__int_product__category_picked maps and names it.
       Incremental, one year per run, as iowa_data_hub__int_store__latest_picked.
+      Column notes: category_code and category_name are the picked line's, as loaded; the code is
+      null when the item's lines have none. last_order_year is the year of the picked line.
     columns:
       - name: product_code
+        description: '{{ doc("product_code") }}'
         data_tests:
           - unique
           - not_null
       - name: category_code
-        description: The category code on the picked line, as loaded. Null when the item's lines have none.
+        description: '{{ doc("category_code") }}'
       - name: category_name
-        description: The category name on the picked line.
+        description: '{{ doc("category_name") }}'
       - name: category_ordered_on
-        description: >
-          Order date of the picked line. Chooses the category map's window: a code number
-          can mean another category before 2016-08-29. Not always the item's last order:
-          the category preference can pick an older line of the year.
+        description: '{{ doc("category_ordered_on") }}'
       - name: last_order_year
-        description: >
-          The year of the picked line. Its max is the latest year read: the next run reads the
-          year after it.
+        description: '{{ doc("last_order_year") }}'
