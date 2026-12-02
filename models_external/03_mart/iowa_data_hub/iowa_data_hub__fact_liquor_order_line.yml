@@ -12,27 +12,24 @@ models:
       (natural keys on the fact): the codes serve only tracing, and staging has them; leaving
       them out saves ~15 bytes a line. The dimension keys are bigints, as on the dims (see
       dim_store.store_key).
+      Column notes: order_date is indexed. order_line_key is tested, not a primary key
+      constraint: its index served nothing but the check (see stg_iowa_data_hub__liquor_order_line).
     columns:
       - name: order_line_key
         data_type: bigint
-        description: >
-          The fact's key: a bigint hash of the whole raw row, made in staging (README Q8;
-          see stg_iowa_data_hub__liquor_order_line for why). Tests, not a primary key
-          constraint: its index served nothing but the check.
+        description: '{{ doc("order_line_key") }}'
         data_tests:
           - unique
           - not_null
       - name: invoice_no
         data_type: text
-        description: >
-          The order, a degenerate dimension (README Q8): invoice number, store and year,
-          e.g. INV-450000/2667/2022, so count(distinct invoice_no) counts orders. Invoice
-          numbers 450000-454720 were issued twice in 2022, to other stores.
+        description: '{{ doc("invoice_no") }}'
       - name: invoice_type
         data_type: text
-        description: Order, or Return (RINV-, negative quantities; liquor_sales_2026 #7).
+        description: '{{ doc("invoice_type") }}'
       - name: store_key
         data_type: bigint
+        description: '{{ doc("store_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -40,6 +37,7 @@ models:
                 field: store_key
       - name: product_key
         data_type: bigint
+        description: '{{ doc("product_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -47,7 +45,7 @@ models:
                 field: product_key
       - name: vendor_key
         data_type: bigint
-        description: The item's vendor at the time of the order, as on the line.
+        description: '{{ doc("vendor_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -55,26 +53,22 @@ models:
                 field: vendor_key
       - name: order_date
         data_type: date
-        description: The day the state billed the order, in Iowa. Indexed.
+        description: '{{ doc("order_date") }}'
       - name: bottle_qty
         data_type: integer
-        description: Bottles ordered; a unit of a bulk item counts as one (liquor_sales_2016 #5).
+        description: '{{ doc("bottle_qty") }}'
       - name: liter_qty
         data_type: numeric
-        description: >
-          bottle_qty × the product's latest bottle_volume_ml / 1000 (README Q15), not the
-          line's sales_liters. NULL when the product has no volume.
+        description: '{{ doc("liter_qty") }}'
       - name: state_bottle_cost_unit_price
         data_type: numeric
-        description: What a bottle costs the state, as billed. NULL before 2025-07-01 (liquor_sales_2025 #3).
+        description: '{{ doc("state_bottle_cost_unit_price") }}'
       - name: state_bottle_retail_unit_price
         data_type: numeric
-        description: The state's list price for a bottle. NULL before 2025-07-01.
+        description: '{{ doc("state_bottle_retail_unit_price") }}'
       - name: order_amt
         data_type: numeric
-        description: >
-          What the store pays the state. Not always bottles × retail: some lines keep the
-          previous month's price (README Q11). Whole dollars Nov 2025 - Jan 2026 (Q10).
+        description: '{{ doc("order_amt") }}'
       - name: state_cost_amt
         data_type: numeric
-        description: bottle_qty × state_bottle_cost_unit_price. NULL before 2025-07-01.
+        description: '{{ doc("state_cost_amt") }}'

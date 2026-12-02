@@ -10,6 +10,7 @@ This guide covers the dbt DAG layers used in this project — `01_staging`, `02_
 4. [Mart Layer Rules (03_mart)](#4-mart-layer-rules-03_mart)
 5. [Dependency Direction (ref() rules)](#5-dependency-direction-ref-rules)
 6. [Snapshots](#6-snapshots)
+7. [Column Descriptions](#7-column-descriptions)
 
 ---
 
@@ -462,4 +463,46 @@ snapshots:
       unique_key: id
       strategy: timestamp
       updated_at: post_modified_gmt
+```
+
+## 7. Column Descriptions
+
+### 7.1 Describe a column once, in a doc block
+A column keeps its name from staging to mart, so its description is written once and every model's YAML points to it.
+
+#### Definition
+A dbt doc block (`{% docs <column_name> %}…{% enddocs %}`) holds a description's text. A YAML column references it with `description: '{{ doc("<column_name>") }}'`. `dbt docs generate` then shows the same text for the column in every layer.
+
+#### Pros
+- One place to edit: the copies cannot drift apart (one file saying "instructor", another "author")
+- Built into dbt: no new tool, no machine-written YAML in the PR history
+
+#### Cons
+- The text is one step away from the YAML, so a reviewer opens two files
+- One column name has one description, so a name that means different things in two models needs a different name
+
+#### Decision
+- **One block per column name** — named exactly like the column, in `models/_docs/<source or domain>.md` (`models_external/_docs/<source>.md` for an external dataset). Block names are unique across the project.
+- **Where the meaning is set** — write the text for the layer that defines the column: decoded statuses in staging, derived amounts where they are derived. Later layers reuse it.
+- **Reference, never repeat** — every column description in a YAML is a `doc()` call. No free text that a block already says.
+- **Model description stays in the YAML** — a model's own `description:` is written once per model, so it needs no block.
+
+```yaml
+# Yes: models/01_staging/shop/_shop__models.yml and models/03_mart/sales/fact_order_line.yml
+columns:
+  - name: net_amt
+    description: '{{ doc("net_amt") }}'
+```
+
+```
+{# Yes: models/_docs/shop.md #}
+{% docs net_amt %}
+What the buyer pays for the line, after sale price and coupon.
+{% enddocs %}
+```
+
+```yaml
+# No: the same text typed in two YAML files
+- name: net_amt
+  description: What the buyer pays for the line, after sale price and coupon.
 ```

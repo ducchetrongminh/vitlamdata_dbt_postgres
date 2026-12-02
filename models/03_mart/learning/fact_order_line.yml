@@ -8,33 +8,41 @@ models:
     columns:
       - name: wp_order_line_no
         data_type: bigint
-        description: wp_tutor_order_items.id.
+        description: '{{ doc("wp_order_line_no") }}'
         constraints:
           - type: primary_key
       - name: wp_order_no
         data_type: bigint
-        description: wp_tutor_orders.id; no order dimension, so a degenerate dimension.
+        description: '{{ doc("wp_order_no") }}'
         constraints:
           - type: not_null
       - name: ordered_by_wp_user_id
         data_type: bigint
+        description: '{{ doc("ordered_by_wp_user_id") }}'
       - name: wp_course_id
         data_type: bigint
+        description: '{{ doc("wp_course_id") }}'
       - name: wp_coupon_id
         data_type: bigint
-        description: wp_tutor_coupons.id of the coupon used. -1 when none.
+        description: '{{ doc("wp_coupon_id") }}'
       - name: payment_transaction_no
         data_type: text
+        description: '{{ doc("payment_transaction_no") }}'
       - name: wp_order_type
         data_type: text
+        description: '{{ doc("wp_order_type") }}'
       - name: wp_order_status
         data_type: text
+        description: '{{ doc("wp_order_status") }}'
       - name: payment_status
         data_type: text
+        description: '{{ doc("payment_status") }}'
       - name: payment_method
         data_type: text
+        description: '{{ doc("payment_method") }}'
       - name: ordered_by_wp_user_key
         data_type: text
+        description: '{{ doc("ordered_by_wp_user_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -42,6 +50,7 @@ models:
                 field: wp_user_key
       - name: wp_course_key
         data_type: text
+        description: '{{ doc("wp_course_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -49,6 +58,7 @@ models:
                 field: wp_course_key
       - name: wp_coupon_key
         data_type: text
+        description: '{{ doc("wp_coupon_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -56,18 +66,25 @@ models:
                 field: wp_coupon_key
       - name: ordered_at
         data_type: timestamp
+        description: '{{ doc("ordered_at") }}'
       - name: updated_at
         data_type: timestamp
+        description: '{{ doc("updated_at") }}'
       - name: regular_unit_price
         data_type: numeric
+        description: '{{ doc("regular_unit_price") }}'
       - name: sale_unit_price
         data_type: numeric
+        description: '{{ doc("sale_unit_price") }}'
       - name: discounted_unit_price
         data_type: numeric
+        description: '{{ doc("discounted_unit_price") }}'
       - name: gross_amt
         data_type: numeric
+        description: '{{ doc("gross_amt") }}'
       - name: discount_amt
         data_type: numeric
+        description: '{{ doc("discount_amt") }}'
       - name: net_amt
         data_type: numeric
-        description: What the buyer pays for the line; sums to the order's total.
+        description: '{{ doc("net_amt") }}'

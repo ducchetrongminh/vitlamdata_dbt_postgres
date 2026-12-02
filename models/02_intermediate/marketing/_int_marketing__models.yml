@@ -5,10 +5,11 @@ models:
       lead. Read by fact_lead.
     columns:
       - name: wp_lead_id
+        description: '{{ doc("wp_lead_id") }}'
         data_tests:
           - unique
           - not_null
       - name: wp_lead_source
-        description: "The sign-up form (meta source). 'Unknown' when the lead has none."
+        description: '{{ doc("wp_lead_source") }}'
       - name: roadmap_sent_at
-        description: When the roadmap email was sent (meta roadmap_sent_at, unix time), in Vietnam time. Null when not sent.
+        description: '{{ doc("roadmap_sent_at") }}'

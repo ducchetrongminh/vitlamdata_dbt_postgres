@@ -6,17 +6,19 @@ models:
     columns:
       - name: wp_lead_id
         data_type: bigint
+        description: '{{ doc("wp_lead_id") }}'
         constraints:
           - type: primary_key
       - name: wp_lead_source
         data_type: text
-        description: "The sign-up form. 'Unknown' when the lead has none."
+        description: '{{ doc("wp_lead_source") }}'
         data_tests:
           - accepted_values:
               arguments:
                 values: ['Home Lead Magnet', 'Unknown']
       - name: submitted_at
         data_type: timestamp
+        description: '{{ doc("submitted_at") }}'
       - name: roadmap_sent_at
         data_type: timestamp
-        description: When the roadmap email was sent. Null when not sent.
+        description: '{{ doc("roadmap_sent_at") }}'

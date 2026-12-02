@@ -6,19 +6,21 @@ models:
     columns:
       - name: wp_enrollment_id
         data_type: bigint
+        description: '{{ doc("wp_enrollment_id") }}'
         constraints:
           - type: primary_key
       - name: student_wp_user_id
         data_type: bigint
+        description: '{{ doc("student_wp_user_id") }}'
       - name: wp_course_id
         data_type: bigint
+        description: '{{ doc("wp_course_id") }}'
       - name: wp_enrollment_status
         data_type: text
-        description: >
-          'Enrolled' when the enrollment went through (Tutor's 'completed'), not
-          that the student finished the course.
+        description: '{{ doc("wp_enrollment_status") }}'
       - name: student_wp_user_key
         data_type: text
+        description: '{{ doc("student_wp_user_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -26,6 +28,7 @@ models:
                 field: wp_user_key
       - name: wp_course_key
         data_type: text
+        description: '{{ doc("wp_course_key") }}'
         data_tests:
           - relationships:
               arguments:
@@ -33,5 +36,7 @@ models:
                 field: wp_course_key
       - name: enrolled_at
         data_type: timestamp
+        description: '{{ doc("enrolled_at") }}'
       - name: updated_at
         data_type: timestamp
+        description: '{{ doc("updated_at") }}'

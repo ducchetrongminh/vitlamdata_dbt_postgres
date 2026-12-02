@@ -5,26 +5,28 @@ models:
       one column per meta key a mart needs. Prices are VND.
     columns:
       - name: wp_course_id
+        description: '{{ doc("wp_course_id") }}'
         data_tests:
           - unique
           - not_null
       - name: wp_course_price_type
+        description: '{{ doc("wp_course_price_type") }}'
         data_tests:
           - accepted_values:
               arguments:
                 values: ['Paid', 'Free']
       - name: wp_course_level
-        description: "'Unknown' for bundles, which have no level."
+        description: '{{ doc("wp_course_level") }}'
         data_tests:
           - accepted_values:
               arguments:
                 values: ['All Levels', 'Beginner', 'Intermediate', 'Expert', 'Unknown']
       - name: wp_course_public_indicator
-        description: Whether guests can view the course without enrolling (_tutor_is_public_course).
+        description: '{{ doc("wp_course_public_indicator") }}'
       - name: regular_unit_price
-        description: The regular price (tutor_course_price).
+        description: '{{ doc("regular_unit_price") }}'
       - name: sale_unit_price
-        description: The sale price (tutor_course_sale_price). Null when not on sale.
+        description: '{{ doc("sale_unit_price") }}'
 
   - name: int_wp_course__joined_to_meta
     description: >
@@ -32,6 +34,7 @@ models:
       (wp_course_id -1). One row per wp_course. Read by dim_wp_course.
     columns:
       - name: wp_course_id
+        description: '{{ doc("wp_course_id") }}'
         data_tests:
           - unique
           - not_null
@@ -41,7 +44,7 @@ models:
       stg_wordpress__wp_instructor plus the unknown instructor (-1). One row per instructor. Read by dim_wp_instructor.
     columns:
       - name: wp_instructor_id
-        description: wp_users.ID of the instructor.
+        description: '{{ doc("wp_instructor_id") }}'
         data_tests:
           - unique
           - not_null
@@ -53,6 +56,7 @@ models:
       stay out: they are join keys for intermediate only. Read by dim_wp_user.
     columns:
       - name: wp_user_id
+        description: '{{ doc("wp_user_id") }}'
         data_tests:
           - unique
           - not_null
@@ -64,6 +68,7 @@ models:
       Read by fact_order_line.
     columns:
       - name: wp_order_line_no
+        description: '{{ doc("wp_order_line_no") }}'
         data_tests:
           - unique
           - not_null
@@ -74,6 +79,7 @@ models:
       coupon. Leaves the coupon code out. Read by dim_wp_coupon.
     columns:
       - name: wp_coupon_id
+        description: '{{ doc("wp_coupon_id") }}'
         data_tests:
           - unique
           - not_null
